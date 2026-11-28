@@ -1,0 +1,51 @@
+name: Refresh coding stats and publish portfolio
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh Codeforces (retain last known on failure)
+        continue-on-error: true
+        run: python3 scripts/refresh_stats.py
+      - name: Save successful snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add coding-stats.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public coding statistics'
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - name: Prepare static site
+        run: |
+          mkdir -p /tmp/portfolio-site
+          cp index.html queuegate.html foray.html throttle.html 404.html coding-stats.json /tmp/portfolio-site/
+          cp -r assets /tmp/portfolio-site/
+          touch /tmp/portfolio-site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/portfolio-site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
