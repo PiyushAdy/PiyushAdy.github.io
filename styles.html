@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Piyush Adlakha · Software Engineering</title>
+  <meta name="description" content="I’m a computer science student in India building backend systems, distributed software and developer tools.">
+  <meta name="theme-color" content="#050505">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Piyush Adlakha · Software Engineering Portfolio">
+  <meta property="og:description" content="I’m a computer science student in India building backend systems, distributed software and developer tools.">
+  <meta property="og:image" content="https://piyushady.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://piyushady.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    // Old bookmarks and shared section links should still land on their content.
+    const query = new URLSearchParams(location.search)
+    if (location.hash || query.has('design') || query.has('project') || query.has('preview')) {
+      location.replace('portfolio.html' + location.search + location.hash)
+    }
+  </script>
+  <script src="assets/portfolio/appearance.js"></script>
+  <link rel="stylesheet" href="assets/portfolio/entrance.css">
+  <script defer src="assets/portfolio/entrance.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Piyush Adlakha<span>.</span></h1>
+    <p id="prompt">Choose a style to explore my portfolio</p>
+  </header>
+  <div class="modes" role="group" aria-label="Appearance" hidden>
+    <button type="button" aria-label="Light mode" data-mode="light" title="Light mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    <button type="button" aria-label="Use device theme" data-mode="system" title="Use device theme"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2.5"/><path d="M12 18v3m-4 0h8"/></svg></button>
+    <button type="button" aria-label="Dark mode" data-mode="dark" title="Dark mode"><svg viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 1 1 11 3.1a7.4 7.4 0 0 0 9.9 9.9Z"/></svg></button>
+  </div>
+  <main data-enter>
+    <section class="wrap" aria-labelledby="prompt">
+      <a class="paper" href="portfolio.html?design=paper" aria-label="Explore Paper">
+        <div class="scene" aria-hidden="true">
+          <svg class="birds" viewBox="0 0 150 96" fill="currentColor" stroke="none">
+            <path d="M8 44q9-2 17 6 9-14 25-12-16 3-23 17l-3 1Q17 47 8 44Z"/>
+            <path d="M64 21q10 1 15 7 8-9 21-7-14 2-20 11h-2q-5-7-14-11Z"/>
+            <path d="M81 66q8-3 17 2 5-9 17-11-11 5-15 15l-2 1q-7-6-17-7Z"/>
+          </svg>
+        </div>
+        <div class="choice">
+          <h2>Paper<svg class="flourish" viewBox="0 0 300 23" aria-hidden="true"><path d="M3 17Q141 -6 297 11Q228 8 107 19" pathLength="1"/></svg></h2>
+          <span>Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="glass" href="portfolio.html?design=glass" aria-label="Explore Glass">
+        <div class="scene" aria-hidden="true"><div class="ribbon"></div></div>
+        <div class="choice">
+          <h2>Glass</h2>
+          <span>Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
