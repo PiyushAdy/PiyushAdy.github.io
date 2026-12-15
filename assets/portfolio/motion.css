@@ -1,0 +1,137 @@
+/* Native snap handles touch, keyboard and trackpads. Timeline effects are enhancements. */
+@keyframes write {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes refract {from{opacity:0;transform:translateY(12%) scale(1.12)}}
+@keyframes reveal {from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes stamp {from{opacity:0;transform:translateY(34px) rotate(-12deg) scale(1.5)}to{transform:none;opacity:1}}
+@keyframes page {from{opacity:0;transform:translate(-12%,38px) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes pop {
+  0% {transform:translateY(55px) scale(.35);opacity:0}
+  62% {transform:translateY(-11px) scale(1.09);opacity:1}
+  80% {transform:translateY(3px) scale(.98)}
+  100% {transform:none;opacity:1}
+}
+@keyframes zoom {from{opacity:0;transform:translateY(50px) scale(.78)}to{opacity:1;transform:none}}
+@keyframes window {from{opacity:0;transform:perspective(1250px) rotateX(18deg) translateY(115px) scale(.71)}to{opacity:1;transform:none}}
+@keyframes orbit-in {from{opacity:0;transform:translate(16%,14%) scale(1.16) rotate(-9deg)}to{opacity:1;transform:none}}
+@keyframes orbit-title {from{transform:translateX(-12%) scale(.93);opacity:0}to{transform:none;opacity:1}}
+@keyframes flight {from{opacity:0;transform:translateY(110px) rotate(var(--tilt,6deg)) scale(.88)}to{opacity:1;transform:none}}
+@keyframes switch {from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes explore {0%,60%,100%{transform:none}30%{transform:translateX(7px)}}
+@keyframes pan {to{transform:translateY(36%) rotate(9deg) scale(1.32)}}
+@keyframes recede {to{transform:translate(-8%,14%) scale(.68);opacity:0}}
+@keyframes turn {to{transform:translate(-16%,8%) rotate(-10deg);opacity:0}}
+@keyframes shrink {to{transform:perspective(1400px) translateY(15%) rotateX(-18deg) scale(.62);opacity:0}}
+@keyframes ridge {to {transform:translateY(32%) scale(1.15)}}
+@media(prefers-reduced-motion:no-preference) {
+  :root {scroll-behavior:smooth}
+  .brand {animation:reveal .62s var(--ease)}
+  .arrived .intro>.eyebrow,.arrived .salute {animation:reveal .69s var(--ease) backwards}
+  .arrived .intro h1 {animation:orbit-title .92s .06s var(--ease) backwards;transform-origin:left center}
+  .arrived .intro .lead {animation:reveal .78s .18s var(--ease) backwards}
+  .arrived .intro .actions {animation:reveal .78s .27s var(--ease) backwards}
+  .arrived .proof a:not(.scroll) {animation:reveal .74s .36s var(--ease) backwards}
+  .arrived .proof a:nth-child(2) {animation-delay:.48s}
+  .arrived .proof a:nth-child(3) {animation-delay:.6s}
+  .arrived .scroll svg {animation:explore 1.8s .6s var(--ease) 4}
+  .arrived .heading,.case h1 {animation:reveal .75s var(--ease) backwards}
+  .arrived .award,.arrived .project,.case .cover {animation:flight .9s .06s var(--ease) backwards}
+  .arrived .project:nth-child(2),.arrived .award:nth-child(2) {animation-delay:.17s;--tilt:-6deg}
+  .arrived .project:nth-child(3) {animation-delay:.28s}
+  .arrived #hackathons,.arrived .networks,.arrived .quote {animation:reveal .72s .22s var(--ease) backwards}
+  .arrived #resume,.arrived .email,.arrived .score strong,.arrived #hackathons strong {animation:zoom .72s .3s var(--ease) backwards;transform-origin:left}
+  .arrived :is(#education,#community,#skills),dialog[open] {animation:switch .44s var(--ease)}
+  [data-design=paper] {
+    .arrived h1,.arrived .project,.arrived .award,.arrived .heading {animation-name:page;transform-origin:0 100%}
+    .arrived .surname path {stroke-dasharray:1;animation:write .8s .58s var(--ease) backwards}
+    .arrived .proof a:not(.scroll) {animation-name:stamp}
+    .arrived .project img {animation:stamp .76s .24s var(--ease) backwards}
+  }
+  [data-design=glass] {
+    .arrived .intro h1,.arrived .proof a:not(.scroll) {animation-name:zoom;transform-origin:center}
+    .arrived .dock>* {animation:pop .69s .38s var(--ease) backwards}
+    .arrived .dock>*:nth-child(2){animation-delay:.46s}
+    .arrived .dock>*:nth-child(3){animation-delay:.54s}
+    .arrived .dock>*:nth-child(4){animation-delay:.62s}
+    .arrived .finder,.arrived .award,dialog[open] {animation-name:window;transform-origin:50% 90%}
+    .arrived .finder {animation:window .91s var(--ease)}
+    .arrived .finder .project {animation:switch .43s var(--ease)}
+    .arrived .profile-topics,.arrived#contact .lead {animation:reveal .65s .1s var(--ease) backwards}
+    .arrived :is(#education,#skills,#community) {animation:window .67s var(--ease);transform-origin:50% 80%}
+    .arrived#contact::after,.arrived .prism {animation:refract 1.2s var(--ease)}
+    .arrived .project-menu button {animation:switch .48s .09s var(--ease) backwards}
+    .arrived .project-menu button:nth-child(2) {animation-delay:.15s}
+    .arrived .project-menu button:nth-child(3) {animation-delay:.21s}
+    .arrived .project-menu button:nth-child(4) {animation-delay:.27s}
+    .project-menu {scroll-behavior:smooth}
+  }
+  [data-design=orbit] .sky {animation:orbit-in 1.32s var(--ease) backwards}
+  @supports (animation-timeline:view()) {
+    .chapter {view-timeline:--screen block;view-timeline-inset:0}
+    #home .wrap {animation:recede linear both;animation-timeline:--screen;animation-range:exit 0% exit 84%}
+    [data-design=paper] #home .wrap {animation-name:turn;transform-origin:left bottom}
+    [data-design=glass] #home .wrap {animation-name:shrink;transform-origin:50% 85%}
+    #home .scenery {animation:pan linear both;animation-timeline:--screen;animation-range:exit 0% exit 100%}
+    [data-design=paper] #home .scenery {animation-name:ridge}
+    [data-design=glass] #home .scenery {animation-name:ridge}
+  }
+}
+
+/* Paper: hand-stamped shortcuts, a new leaf for each project, and a flying letter. */
+@keyframes press-stamp {
+  0% {opacity:0;transform:translateY(-24px) scale(1.5) rotate(-12deg)}
+  57% {opacity:1;transform:translateY(2px) scale(.87)}
+  80% {transform:translateY(-3px) scale(1.07)}
+  100% {transform:none}
+}
+@keyframes leaf {
+  from {opacity:0;transform:perspective(1300px) translateX(calc(12% * var(--side))) rotateY(calc(-28deg * var(--side))) rotateZ(calc(5deg * var(--side)))}
+  to {opacity:1;transform:none}
+}
+@keyframes unfold {
+  from {opacity:0;transform:perspective(1200px) rotateX(-33deg) translateY(35px)}
+  to {opacity:1;transform:none}
+}
+@keyframes deliver {
+  0% {opacity:0;transform:translate(-70%,38%) rotate(-27deg) scale(.46)}
+  67% {opacity:1;transform:translate(6%,-7%) rotate(-3deg)}
+  100% {transform:none}
+}
+@keyframes daylight {
+  from {clip-path:circle(0 at var(--origin))}
+  to {clip-path:circle(145vmax at var(--origin))}
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-design=paper] {
+    .arrived .dock>* {animation:press-stamp .57s .4s ease-out backwards}
+    .arrived .dock>:nth-child(2) {animation-delay:.49s}
+    .arrived .dock>:nth-child(3) {animation-delay:.58s}
+    .arrived .dock>:nth-child(4) {animation-delay:.67s}
+    .arrived .project-menu button {animation:page .56s var(--ease) backwards}
+    .arrived .project-menu button:nth-child(2) {animation-delay:.08s}
+    .arrived .project-menu button:nth-child(3) {animation-delay:.16s}
+    .arrived .project-menu button:nth-child(4) {animation-delay:.24s}
+    .arrived .project-menu button:nth-child(5) {animation-delay:.32s}
+    .project-menu {scroll-behavior:smooth}
+    .arrived .project-pane {animation:unfold .76s var(--ease) backwards}
+    .arrived .project-pane .project {animation:leaf .54s var(--ease) backwards}
+    .arrived .project-pane .cover img {animation:press-stamp .51s .13s var(--ease) backwards}
+    .arrived :is(#education,#community,#skills),.story[open] {animation:unfold .49s var(--ease);transform-origin:center top}
+    .arrived .profile-topics,.arrived#contact .lead {animation:reveal .62s .1s var(--ease) backwards}
+    .arrived .letter .plane {animation:deliver 1.24s .08s var(--ease) backwards}
+    .arrived .letter::before {animation:zoom .86s var(--ease)}
+  }
+  :root[data-design=paper].changing-theme::view-transition-old(root) {animation:none}
+  :root[data-design=paper].changing-theme::view-transition-new(root) {animation:daylight .65s var(--ease)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-design=paper].travelling #home .scenery {view-transition-name:paper-scene}
+  [data-design=glass].travelling #home .scenery {view-transition-name:glass-scene}
+  .travelling #home .wrap {view-transition-name:intro}
+  .travelling .bar {view-transition-name:site-nav}
+  ::view-transition-group(intro),::view-transition-group(site-nav) {z-index:2}
+  ::view-transition-old(paper-scene),::view-transition-old(glass-scene),
+  ::view-transition-new(paper-scene),::view-transition-new(glass-scene) {height:100%;object-fit:cover}
+  ::view-transition-group(paper-scene),::view-transition-group(glass-scene) {
+    animation-duration:.54s;animation-timing-function:var(--ease)
+  }
+}

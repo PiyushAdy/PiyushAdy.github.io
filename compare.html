@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Paper &amp; Glass · Piyush Adlakha</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <style>
+    @font-face{font-family:Schibsted;src:url(assets/fonts/schibsted-grotesk.woff2);font-weight:400 800;font-display:swap}
+    * {box-sizing:border-box}
+    body {margin:0;color:#1e2024;background:#f3f4f6;font:16px/1.4 Schibsted,sans-serif;letter-spacing:-.025em}
+    main {padding:clamp(20px,2.3vw,52px);max-width:1890px;margin:auto}
+    h1,h2,p {margin:0}
+    header,.controls,nav,button,h2,footer {display:flex;align-items:center}
+    header,footer {justify-content:space-between;gap:20px;flex-wrap:wrap}
+    h1 {font-size:clamp(25px,2.3vw,44px);font-weight:620;letter-spacing:-.055em;line-height:1.15}
+    .controls {gap:12px;flex-wrap:wrap}
+    nav {background:#e5e7eb;padding:4px;border-radius:32px;gap:3px}
+    button {cursor:pointer;font:550 14px/1 Schibsted,sans-serif;gap:8px;letter-spacing:-.02em;min-height:39px;padding:0 16px;border:0;background:none;border-radius:32px;color:#555961;justify-content:center}
+    button[aria-pressed=true] {background:#fff;color:#101114;box-shadow:0 1px 6px #0002}
+    button:hover {color:#000}
+    svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .designs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,34px);margin:clamp(22px,2vw,42px) auto}
+    a {color:inherit;text-decoration:none;display:block;min-width:0}
+    h2 {font-size:clamp(21px,1.6vw,31px);font-weight:580;letter-spacing:-.045em;gap:11px;margin:0 2px 14px}
+    h2 svg {margin-left:auto;transition:transform .2s ease}
+    h2 span {display:grid;place-items:center;background:#215137;color:white;width:1.9em;height:1.9em;font-size:.61em;letter-spacing:-.01em;border-radius:50%}
+    .choice:nth-child(2) span {background:#195ace}
+    .frame {position:relative;overflow:hidden;border-radius:14px;background:white;box-shadow:0 0 0 1px #1010200e,0 7px 22px -10px #29251440;transition:box-shadow .24s ease;aspect-ratio:1280/800}
+    iframe {pointer-events:none;transform-origin:0 0;position:absolute;inset:0;border:none}
+    .choice:hover .frame {box-shadow:0 8px 24px -9px #19160c55}
+    .choice:hover h2 svg {transform:translate(2px,-2px)}
+    .phone .designs {max-width:950px}
+    .phone .choice {width:100%;max-width:min(390px,30vh);margin-inline:auto}
+    .phone .frame {aspect-ratio:390/844;border-radius:20px}
+    footer {justify-content:center}
+    select {padding:11px 10px;background:white;color:#181b21;border:1px solid #d6d8db;font:500 14px Schibsted,sans-serif;border-radius:14px}
+    #play {background:#1b1d24;color:#fff;min-height:46px}
+    :focus-visible {outline:3px solid #0748db;outline-offset:4px}
+    p {text-align:center;color:#61666e;margin:20px auto 0;font-size:14px}
+    @media(max-width:940px){
+      header{flex-direction:column;justify-content:center}
+      .controls{justify-content:center}
+      button{font-size:13px;padding:0 10px}
+    }
+    @media(max-width:740px){
+      main{padding:18px 14px}
+      header{gap:14px}
+      .designs{grid-template-columns:1fr;gap:22px}
+      .phone .designs{display:flex;scroll-snap-type:x mandatory;overflow:auto;margin:18px -14px;padding:8px 14px 16px}
+      .phone .choice{scroll-snap-align:center;flex:none;max-width:min(80vw,33vh)}
+      nav{flex-wrap:wrap;justify-content:center;border-radius:21px}
+      .controls{gap:6px}
+      h2{margin-bottom:10px}
+      footer{position:sticky;bottom:6px;gap:5px;background:#f3f4f6ef;padding-block:5px;border-radius:24px}
+      footer button{padding:0 9px;font-size:12px;min-height:36px}
+      #play{min-height:36px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Portfolio designs</h1>
+      <div class="controls">
+        <nav aria-label="Appearance">
+          <button data-mode="light" aria-pressed="true">Light</button>
+          <button data-mode="dark" aria-pressed="false">Dark</button>
+        </nav>
+        <nav aria-label="Preview size">
+          <button data-size="desktop" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/></svg>Desktop</button>
+          <button data-size="phone"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"/><path d="M11 19h2"/></svg>Phone</button>
+        </nav>
+      </div>
+    </header>
+    <div class="designs">
+      <a class="choice" data-name="paper" href="paper.html"><h2><span>1</span>Paper</h2></a>
+      <a class="choice" data-name="glass" href="glass.html"><h2><span>2</span>Glass</h2></a>
+    </div>
+    <footer>
+      <nav aria-label="Preview section">
+        <button data-section="home" aria-pressed="true">Home</button>
+        <button data-section="work">Projects</button>
+        <button data-section="achievements">Awards</button>
+        <button data-section="profile">Profile</button>
+        <button data-section="contact">Contact</button>
+      </nav>
+      <select aria-label="Project preview" hidden>
+        <option value="queuegate">QueueGate</option><option value="crucible">Crucible</option><option value="raftkv">RaftKV</option><option value="throttle">Throttle</option>
+      </select>
+      <button id="play" aria-pressed="false">Play transitions</button>
+    </footer>
+    <p>Choose a preview to open the full portfolio.</p>
+  </main>
+  <script>
+    const choices = [...document.querySelectorAll('.choice')]
+    const play = document.getElementById('play')
+    const sections = [...document.querySelectorAll('[data-section]')].map(b => b.dataset.section)
+    let size = 'desktop', mode = 'light', section = 'home', timer
+    function flag(key,current) {
+      document.querySelectorAll('[data-' + key + ']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key] === current))
+    }
+    function fit(frame) {
+      const phone = size === 'phone'
+      frame.width = phone ? 390 : 1280
+      frame.height = phone ? 844 : 800
+      frame.style.transform = 'scale(' + frame.parentElement.getBoundingClientRect().width / frame.width + ')'
+    }
+    const picker = document.querySelector('select')
+    picker.onchange = () => {stop();change('work',false)}
+    function show(item,animate) {
+      const frame = item.querySelector('iframe')
+      const name = item.dataset.name
+      const project = picker.value
+      const url = 'portfolio.html?design=' + name + '&mode=' + mode + '&project=' + project
+      item.href = url + '#' + section
+      if (!frame.hasAttribute('src')) {
+        frame.src = url + '&preview=1'
+        return
+      }
+      frame.contentWindow.postMessage({type:'portfolio-preview',mode,section,animate,project},'*')
+    }
+    function change(next,animate=true) {
+      section = next
+      picker.hidden = section !== "work"
+      flag('section',section)
+      choices.forEach(item=>show(item,animate))
+    }
+    function stop() {
+      clearInterval(timer)
+      timer = null
+      play.textContent = 'Play transitions'
+      play.setAttribute('aria-pressed',false)
+    }
+    for (const item of choices) {
+      item.querySelector('h2').insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>')
+      const box = document.createElement('div')
+      box.className = 'frame'
+      const frame = document.createElement('iframe')
+      frame.setAttribute('inert','')
+      frame.setAttribute('aria-hidden','true')
+      frame.tabIndex = -1
+      frame.title = item.dataset.name + ' preview'
+      frame.onload = () => show(item,false)
+      box.append(frame)
+      item.append(box)
+      fit(frame)
+      show(item,false)
+      new ResizeObserver(()=>{fit(frame);show(item,false)}).observe(box)
+    }
+    document.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>{stop();change(b.dataset.section)})
+    document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+      stop()
+      mode=b.dataset.mode
+      flag('mode',mode)
+      change(section,false)
+    })
+    document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{
+      stop()
+      size=b.dataset.size
+      flag('size',size)
+      document.body.classList.toggle('phone',size==='phone')
+      choices.forEach(item=>fit(item.querySelector('iframe')))
+      change(section,false)
+    })
+    play.onclick=()=>{
+      if (timer) return stop()
+      play.textContent='Pause'
+      play.setAttribute('aria-pressed',true)
+      const advance=()=> {
+        const index = sections.indexOf(section)
+        change(sections[(index+1)%sections.length])
+        if (section === 'contact') stop()
+      }
+      advance()
+      if (section !== 'contact') timer = setInterval(advance, 3000)
+    }
+  </script>
+</body>
+</html>

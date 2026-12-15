@@ -31,11 +31,7 @@ jobs:
           fi
       - uses: actions/configure-pages@v5
       - name: Prepare static site
-        run: |
-          mkdir -p /tmp/portfolio-site
-          cp index.html queuegate.html foray.html throttle.html 404.html coding-stats.json /tmp/portfolio-site/
-          cp -r assets /tmp/portfolio-site/
-          touch /tmp/portfolio-site/.nojekyll
+        run: sh scripts/prepare-pages.sh /tmp/portfolio-site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/portfolio-site
