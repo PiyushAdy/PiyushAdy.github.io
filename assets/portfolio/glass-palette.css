@@ -1,0 +1,19 @@
+/* One Glass palette for the chooser and the portfolio. */
+:root:is([data-design=glass], .chooser) {
+  --crystal-opacity:1;
+  --fg:#131d2c;--bg:#f7f9fc;--text:#3c4b5d;--quiet:#526071;--accent:#075dc4;
+  --pools:radial-gradient(ellipse 50% 83% at 4% 85%,#bbdafa80,transparent),radial-gradient(ellipse 50% 70% at 94% 10%,#d3dcfa88,transparent);
+  --glass:#fbfdffd9;--selected:#ffffffed;--frost:linear-gradient(140deg,#ffffffc9,#ffffff80);
+  --depth:0 14px 38px -12px #20395823,0 3px 8px -4px #25325411,inset 0 1px 0 #ffffff5c;
+  --sheen:linear-gradient(130deg,#ebf5ff,#fbfcff 50%,#f0f6fe);
+  --rim:#ffffffdd;--wash:#2839520e;--edge:#3b4b652b;
+}
+:root:is([data-design=glass], .chooser)[data-theme=dark] {
+  --crystal-opacity:.81;
+  --bg:#0d0f14;--fg:#f8f8fa;--text:#c2c7d0;--quiet:#adb6c4;--accent:#90c5ff;
+  --pools:radial-gradient(ellipse 50% 70% at 5% 80%,#386b852e,transparent),radial-gradient(ellipse 42% 70% at 95% 5%,#6275b327,transparent);
+  --glass:#171a21db;--selected:#ffffff18;--frost:linear-gradient(125deg,#22252dd9,#1a1d24bf);
+  --depth:0 16px 40px -14px #0005,0 4px 14px -5px #0003,inset 0 1px 0 #ffffff0c;
+  --sheen:linear-gradient(132deg,#111823,#090b0e 47%,#131721);
+  --rim:#ffffff1f;--wash:#fff1;--edge:#ffffff2b;--line:#ffffff20;--panel:#191c21;
+}

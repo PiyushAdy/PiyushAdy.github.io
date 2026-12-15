@@ -175,27 +175,11 @@
   [data-design=paper] #work .project-pane .primary {font-size:12px;padding:0 9px}
   [data-design=paper] .explore {right:12px;font-size:17px}
 }
-/* Glass. Pearl and ink bases with light following the active work. */
-:root[data-design=glass] {
-  --fg:#131d2c;--bg:#f7f9fc;--text:#3c4b5d;--quiet:#526071;--accent:#075dc4;
-  --pools:radial-gradient(ellipse 50% 83% at 4% 85%,#bbdafa80,transparent),radial-gradient(ellipse 50% 70% at 94% 10%,#d3dcfa88,transparent);
-  --glass:#fbfdffd9;--selected:#ffffffed;--frost:linear-gradient(140deg,#ffffffc9,#ffffff80);
-  --depth:0 14px 38px -12px #20395823,0 3px 8px -4px #25325411,inset 0 1px 0 #ffffff5c;
-  --sheen:linear-gradient(130deg,#ebf5ff,#fbfcff 50%,#f0f6fe);
-  --rim:#ffffffdd;--wash:#2839520e;--edge:#3b4b652b;
-}
-:root[data-design=glass][data-theme=dark] {
-  --bg:#0d0f14;--fg:#f8f8fa;--text:#c2c7d0;--quiet:#adb6c4;--accent:#90c5ff;
-  --pools:radial-gradient(ellipse 50% 70% at 5% 80%,#386b852e,transparent),radial-gradient(ellipse 42% 70% at 95% 5%,#6275b327,transparent);
-  --glass:#171a21db;--selected:#ffffff18;--frost:linear-gradient(125deg,#22252dd9,#1a1d24bf);
-  --depth:0 16px 40px -14px #0005,0 4px 14px -5px #0003,inset 0 1px 0 #ffffff0c;
-  --sheen:linear-gradient(132deg,#111823,#090b0e 47%,#131721);
-  --rim:#ffffff1f;--wash:#fff1;--edge:#ffffff2b;--line:#ffffff20;--panel:#191c21;
-}
+/* Glass */
 [data-design=glass] {
   .sky {background:var(--pools),var(--sheen)}
   .sky::before,.sky::after {display:none}
-  .prism {position:absolute;inset:-4%;pointer-events:none;transition:translate .85s cubic-bezier(.2,.75,.15,1);translate:var(--lx,0) var(--ly,0)}
+  .prism {opacity:var(--crystal-opacity);position:absolute;inset:-4%;pointer-events:none;transition:translate .85s cubic-bezier(.2,.75,.15,1);translate:var(--lx,0) var(--ly,0)}
   .prism::before,.prism::after {content:"";position:absolute;width:96%;aspect-ratio:1.5;background:url(crystal.webp) center/contain no-repeat;top:38%;left:-70%;transform:translateY(-50%) rotate(-6deg) scaleX(-1)}
   .prism::after {left:68%;top:76%;transform:translateY(-50%) rotate(-37deg)}
   .intro h1 {font-weight:625;letter-spacing:-.078em}
@@ -249,7 +233,6 @@
   .story {background:var(--bg);box-shadow:var(--depth);border-radius:28px}
 }
 [data-design=glass][data-theme=dark] {
-  .prism {opacity:.81}
   .dock {background:linear-gradient(120deg,#51566080,#35394170)}
   .button.primary {background:linear-gradient(165deg,#d6ecff,#9dccff);color:#061f37;box-shadow:inset 0 1px 1px #fff8,0 6px 24px #4775ab25}
   .tabs.ready::before {background:#fff1}
